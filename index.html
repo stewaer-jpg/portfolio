@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Ross M. Stewart | Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #111827;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .logo {
+      color: white;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 110px 8% 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #f8fafc, #dbeafe);
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .small-title {
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #4b5563;
+      font-size: 19px;
+      max-width: 700px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 22px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .light-section {
+      background: #ffffff;
+    }
+
+    .gray-section {
+      background: #f3f4f6;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 50px rgba(17, 24, 39, 0.12);
+    }
+
+    .gray-section .card {
+      background: #ffffff;
+    }
+
+    .card span {
+      display: inline-block;
+      margin-bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #dbeafe;
+      color: #2563eb;
+      text-align: center;
+      line-height: 44px;
+      font-weight: 900;
+    }
+
+    .project-card {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-tag {
+      margin-top: 22px;
+      color: #2563eb;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .contact {
+      background: #111827;
+      color: white;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .contact h2,
+    .contact p {
+      color: white;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .contact-links a {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .contact-links a:hover {
+      background: white;
+      color: #111827;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        padding: 16px 6%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav ul {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      section {
+        padding: 130px 6% 60px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Portfolio Website</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="small-title">HCI final project</div>
+      <h1>Hello,<br> I’m Austin Stewart.</h1>
+      <p>BSIT SOUTH 8</p>
+      <p>ID: 01-2526-121792</p>
+      <a class="button" href="#projects">View My Work</a>
+    </div>
+  </section>
+
+  <section class="light-section" id="about">
+    <div class="content">
+      <div class="small-title">About</div>
+      <h2>A little about me</h2>
+      <p>I am a curious person who loves to try new things and learn more about technology, design, and coding.</p>
+    </div>
+  </section>
+
+  <section class="gray-section" id="skills">
+    <div class="content">
+      <div class="small-title">Skills</div>
+      <h2>What I can do</h2>
+      <div class="cards">
+        <div class="card">
+          <span>1</span>
+          <h3>Web Design</h3>
+          <p>I design clean and simple layouts that are easy to understand.</p>
+        </div>
+
+        <div class="card">
+          <span>2</span>
+          <h3>HTML & CSS</h3>
+          <p>I build responsive websites using simple and organized code.</p>
+        </div>
+
+        <div class="card">
+          <span>3</span>
+          <h3>Debugging</h3>
+          <p>I like debugging code because it helps me improve my skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-section" id="projects">
+    <div class="content">
+      <div class="small-title">Projects</div>
+      <h2>Featured work</h2>
+      <div class="cards">
+        <div class="card project-card">
+          <div>
+            <h3>Tic-Tac-Toe</h3>
+            <p>A basic game with unique features.</p>
+          </div>
+          <div class="project-tag">Game Project</div>
+        </div>
+
+        <div class="card project-card">
+          <div>
+            <h3>Book Inventory System</h3>
+            <p>A system that helps keep track of books for selling or organizing.</p>
+          </div>
+          <div class="project-tag">System Project</div>
+        </div>
+
+        <div class="card project-card">
+          <div>
+            <h3>Pet Paradise</h3>
+            <p>A simple online shop for pets and pet-related products.</p>
+          </div>
+          <div class="project-tag">Online Shop</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="content">
+      <div class="small-title">Contact</div>
+      <h2>Thank you for looking at my portfolio</h2>
+      <p>Feel free to check my social media or send me an email.</p>
+      <div class="contact-links">
+        <a href="mailto:auma.stewart.au@phinmaed.com">Email</a>
+        <a href="https://www.facebook.com/share/1K3a8r5tqb/?mibextid=wwXIfr" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/nitsustwrt?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
